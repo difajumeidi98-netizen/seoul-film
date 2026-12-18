@@ -14,21 +14,16 @@
       --surface: #ffffff;
       --surface-2: #efeae2;
       --ink: #1d1e22;
-      --muted: #76736e;
-      --line: rgba(29, 30, 34, 0.08);
+      --muted: #6f6c67;
+      --line: rgba(29, 30, 34, 0.09);
+      --glass: rgba(20, 21, 25, 0.56);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --r-lg: 24px;
-      --r-md: 16px;
+      --r-xl: 28px;
+      --r-lg: 22px;
+      --r-md: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       background: var(--bg);
       color: var(--ink);
@@ -38,548 +33,237 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .app {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px 14px 44px;
-      animation: fadeIn 0.5s var(--ease) both;
-    }
+    .app { max-width: 1160px; margin: 0 auto; padding: 14px 14px 48px; animation: appIn 0.5s var(--ease) both; }
+    @keyframes appIn { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    /* Clean Minimal Header */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 4px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 6px 6px 16px;
     }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 12px; background: var(--ink); color: #f7f5f2;
+      display: grid; place-items: center; box-shadow: 0 8px 20px rgba(29,30,34,0.16);
     }
+    .brand-text { display: flex; align-items: baseline; gap: 8px; }
+    .brand-text h1 { font-size: clamp(1.08rem, 2.2vw, 1.38rem); font-weight: 800; letter-spacing: 0.16em; }
+    .brand-text span { font-family: 'Noto Sans KR', sans-serif; font-size: 0.82rem; color: var(--muted); font-weight: 500; }
 
-    .brand h1 {
-      font-size: clamp(1.18rem, 2.4vw, 1.48rem);
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .seg {
+      display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 999px;
+      border: 1px solid var(--line); gap: 2px;
     }
-
-    .brand span {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--muted);
+    .seg button {
+      border: none; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 0.7rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s var(--ease);
     }
+    .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(29,30,34,0.08); }
 
-    .layout-toggle {
-      display: inline-flex;
-      background: var(--surface-2);
-      padding: 3px;
-      border-radius: 999px;
-      gap: 2px;
-    }
-
-    .layout-toggle button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.22s var(--ease);
-    }
-
-    .layout-toggle button.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(29, 30, 34, 0.08);
-    }
-
-    /* Main Workspace */
-    .workspace {
-      display: grid;
-      grid-template-columns: 1.26fr 0.74fr;
-      gap: 18px;
-      align-items: start;
-    }
-
+    .workspace { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 18px; align-items: start; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 14px;
-      box-shadow: 0 10px 32px rgba(29, 30, 34, 0.045);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl);
+      padding: 14px; box-shadow: 0 12px 36px rgba(29,30,34,0.045);
     }
-
-    /* Camera Stage */
-    .viewfinder {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #121316;
-      border-radius: 18px;
-      overflow: hidden;
-      transform: translateZ(0);
+        .viewfinder {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; background: #101114;
+      border-radius: var(--r-lg); overflow: hidden; transform: translateZ(0);
     }
-
     #video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform-origin: center center;
-      will-change: transform, filter;
-      transition: transform 0.2s var(--ease), filter 0.18s ease;
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform-origin: center center; will-change: transform, filter;
+      transition: transform 0.16s var(--ease), filter 0.16s ease;
     }
-
-    .vignette-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      background: radial-gradient(circle, transparent 52%, rgba(0, 0, 0, 0.48) 100%);
-      z-index: 2;
-    }
-
-    .vignette-overlay.show { opacity: 1; }
-
-    .grid-guide {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.22s ease;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px);
+    .layer-grid {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 2;
+      transition: opacity 0.2s ease;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px);
       background-size: 33.333% 33.333%;
-      z-index: 3;
     }
-
-    .grid-guide.show { opacity: 1; }
-
-    .hud-top {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 4;
-      pointer-events: none;
+    .layer-grid.show { opacity: 1; }
+    .layer-cross {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 2;
+      transition: opacity 0.2s ease;
     }
-
-    .hud-chip {
-      background: rgba(18, 19, 22, 0.56);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #f7f5f2;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 5px 10px;
-      border-radius: 999px;
+    .layer-cross.show { opacity: 1; }
+    .layer-cross::before, .layer-cross::after {
+      content: ""; position: absolute; background: rgba(255,255,255,0.45);
     }
+    .layer-cross::before { width: 18px; height: 1.5px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .layer-cross::after { width: 1.5px; height: 18px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    .layer-vig {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 2;
+      background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.52) 100%);
+      transition: opacity 0.22s ease;
+    }
+    .layer-vig.show { opacity: 1; }
+
+    .layer-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 3;
+      background-image: radial-gradient(rgba(255,255,255,0.28) 0.65px, transparent 0.65px);
+      background-size: 3px 3px; mix-blend-mode: overlay; transition: opacity 0.22s ease;
+    }
+    .layer-grain.show { opacity: 0.35; }
+
+    .hud {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 4; pointer-events: none;
+    }
+    .hud-tag {
+      background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #f7f5f2; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 5px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: #ff4d4f; display: none; }
+    .rec-dot.on { display: inline-block; animation: blink 0.8s infinite; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
 
     .zoom-dock {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      z-index: 5;
-      width: min(88%, 310px);
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      width: min(92%, 350px);
     }
-
     .zoom-pills {
-      display: inline-flex;
-      gap: 3px;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(18, 19, 22, 0.6);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+      background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .zbtn {
+      border: none; background: transparent; color: rgba(255,255,255,0.86);
+      font-family: inherit; font-size: 0.67rem; font-weight: 700; min-width: 36px; height: 26px;
+      border-radius: 999px; cursor: pointer; transition: all 0.16s var(--ease);
+    }
+    .zbtn.active { background: #f7f5f2; color: #1d1e22; }
+    .slider {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 999px;
+      background: rgba(255,255,255,0.32); outline: none;
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.35); cursor: pointer;
     }
 
-    .zoom-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255,255,255,0.85);
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 700;
-      min-width: 38px;
-      height: 26px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.18s var(--ease), background 0.18s ease, color 0.18s ease;
+    .countdown {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(16,17,20,0.22); opacity: 0; pointer-events: none; z-index: 6; transition: opacity 0.15s ease;
     }
-
-    .zoom-btn.active {
-      background: #f7f5f2;
-      color: #1d1e22;
+    .countdown.show { opacity: 1; }
+    .countdown span {
+      font-size: clamp(4.2rem, 11vw, 7rem); font-weight: 800; color: #fff;
+      text-shadow: 0 12px 32px rgba(0,0,0,0.45); transform: scale(0.8); transition: transform 0.24s var(--ease);
     }
+    .countdown.pop span { transform: scale(1.06); }
 
-    .zoom-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.34);
-      outline: none;
+    .flash {
+      position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8;
     }
+    .flash.go { animation: flashAnim 0.42s var(--ease); }
+    @keyframes flashAnim { 0% { opacity: 0.96; } 100% { opacity: 0; } }
 
-    .zoom-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-      cursor: pointer;
+    .fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center;
+      justify-content: center; gap: 10px; padding: 20px; background: #1d1e22; color: #f7f5f2; text-align: center; z-index: 7;
     }
+    .fallback.show { display: flex; }
+    .fallback p { font-size: 0.8rem; color: rgba(247,245,242,0.75); max-width: 270px; }
 
-    .countdown-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(18, 19, 22, 0.22);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-      z-index: 6;
-    }
-
-    .countdown-layer.show { opacity: 1; }
-
-    .countdown-num {
-      font-size: clamp(4.2rem, 11vw, 7rem);
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 10px 30px rgba(0,0,0,0.42);
-      transform: scale(0.8);
-      transition: transform 0.25s var(--ease);
-    }
-
-    .countdown-layer.pop .countdown-num { transform: scale(1.06); }
-
-    .flash-layer {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 8;
-    }
-
-    .flash-layer.active { animation: flashFx 0.38s var(--ease); }
-
-    @keyframes flashFx {
-      0% { opacity: 0.94; }
-      100% { opacity: 0; }
-    }
-
-    .cam-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 20px;
-      background: #1d1e22;
-      color: #f7f5f2;
-      text-align: center;
-      z-index: 7;
-    }
-
-    .cam-fallback.show { display: flex; }
-    .cam-fallback p { font-size: 0.8rem; color: rgba(247,245,242,0.75); max-width: 260px; }
-
-    /* Circular Shutter Deck */
-    .shutter-deck {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
+    .deck {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
       padding: 16px 4px 10px;
     }
-
-    .deck-group { display: flex; align-items: center; gap: 7px; }
-    .deck-group.right { justify-content: flex-end; }
-
-    .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.18s var(--ease), background 0.18s ease, color 0.18s ease;
+    .deck-col { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .deck-col.end { justify-content: flex-end; }
+    .ibtn {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.16s var(--ease), background 0.16s ease, color 0.16s ease;
     }
+    .ibtn:active { transform: scale(0.92); }
+    .ibtn.active { background: var(--ink); color: #f7f5f2; border-color: var(--ink); }
 
-    .icon-btn:active { transform: scale(0.92); }
-    .icon-btn.active { background: var(--ink); color: #f7f5f2; border-color: var(--ink); }
-
-    .shutter-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: 3px solid var(--ink);
-      background: transparent;
-      padding: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s var(--ease), opacity 0.2s ease;
+    .shutter {
+      width: 74px; height: 74px; border-radius: 50%; border: 3px solid var(--ink);
+      background: transparent; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s var(--ease);
     }
-
-    .shutter-btn:active:not(:disabled) { transform: scale(0.92); }
-    .shutter-btn:disabled { opacity: 0.45; }
-
+    .shutter:active:not(:disabled) { transform: scale(0.92); }
     .shutter-core {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--ink);
-      color: #f7f5f2;
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.22s var(--ease), border-radius 0.22s var(--ease), background 0.22s ease;
+      width: 100%; height: 100%; border-radius: 50%; background: var(--ink); color: #f7f5f2;
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center;
+      transition: all 0.22s var(--ease);
     }
+    .shutter.busy .shutter-core { background: #d9483b; transform: scale(0.55); border-radius: 10px; }
 
-    .shutter-btn.capturing .shutter-core {
-      background: #d9483b;
-      transform: scale(0.55);
-      border-radius: 10px;
-    }
-
-    /* Swappable 4-Cut Slots */
-    .slots {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 6px;
-    }
-
+    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
     .slot {
-      aspect-ratio: 4 / 3;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1.5px dashed rgba(29, 30, 34, 0.14);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+      aspect-ratio: 4 / 3; border-radius: 12px; background: var(--bg);
+      border: 1.5px dashed rgba(29,30,34,0.15); overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700; color: var(--muted);
+      cursor: pointer; transition: transform 0.18s var(--ease), border-color 0.18s ease;
     }
-
     .slot.filled { border-style: solid; border-color: rgba(29,30,34,0.28); }
-    .slot.selected {
-      border-color: var(--ink);
-      box-shadow: 0 0 0 2.5px var(--ink);
-      transform: scale(0.96);
-    }
-
+    .slot.sel { border-color: var(--ink); box-shadow: 0 0 0 2.5px var(--ink); transform: scale(0.96); }
     .slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Controls */
-    .controls {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      padding: 0 2px;
+    .controls { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .sec-title {
+      display: flex; justify-content: space-between; font-size: 0.67rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
     }
-
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
+    .row-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .row-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      padding: 7px 12px; border-radius: 999px; font-family: inherit; font-size: 0.74rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.16s var(--ease);
     }
+    .chip:active { transform: scale(0.95); }
+    .chip.active { background: var(--ink); color: #f7f5f2; border-color: var(--ink); }
+    .dot-swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.16); }
 
-    .scroll-row {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+    .sliders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .slider-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+    .slider-box .sec-title { margin-bottom: 5px; font-size: 0.62rem; }
+    .slider-box .slider { background: rgba(29,30,34,0.16); }
+    .slider-box .slider::-webkit-slider-thumb { background: var(--ink); width: 14px; height: 14px; }
+
+    .preview { position: sticky; top: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .canvas-frame {
+      width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg);
+      padding: 16px 10px; display: flex; justify-content: center;
     }
-
-    .scroll-row::-webkit-scrollbar { display: none; }
-
-    .pill {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.18s var(--ease);
-    }
-
-    .pill:active { transform: scale(0.95); }
-    .pill.active { background: var(--ink); color: #f7f5f2; border-color: var(--ink); }
-
-    .swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(0,0,0,0.16);
-      flex-shrink: 0;
-    }
-
-    .range-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .range-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      outline: none;
-    }
-
-    .range-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--ink);
-      cursor: pointer;
-    }
-
-    /* Preview Panel */
-    .preview-panel {
-      position: sticky;
-      top: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .strip-wrap {
-      width: 100%;
-      background: var(--bg);
-      border-radius: 18px;
-      padding: 16px 10px;
-      display: flex;
-      justify-content: center;
-      border: 1px solid var(--line);
-    }
-
-    #stripCanvas {
-      width: 100%;
-      max-width: 270px;
-      height: auto;
-      border-radius: 4px;
-      box-shadow: 0 16px 36px rgba(29, 30, 34, 0.14);
-      transition: transform 0.3s var(--ease);
-    }
-
-    .btn-row {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    #stripCanvas { width: 100%; max-width: 274px; height: auto; border-radius: 4px; box-shadow: 0 18px 40px rgba(29,30,34,0.15); }
+    .actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.18s var(--ease), opacity 0.18s ease;
+      border: none; border-radius: 14px; padding: 11px 12px; font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: transform 0.16s var(--ease), opacity 0.16s ease;
     }
-
     .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .btn-dark { background: var(--ink); color: #f7f5f2; }
     .btn-soft { background: var(--surface-2); color: var(--ink); }
 
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translate3d(-50%, 16px, 0);
-      background: var(--ink);
-      color: #f7f5f2;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s var(--ease);
-      z-index: 40;
-      white-space: nowrap;
+    .history-strip { width: 100%; display: flex; gap: 6px; overflow-x: auto; min-height: 4px; }
+    .history-thumb {
+      width: 44px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line);
+      cursor: pointer; flex-shrink: 0;
     }
 
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translate3d(-50%, 16px, 0);
+      background: var(--ink); color: #f7f5f2; padding: 9px 16px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: all 0.24s var(--ease); z-index: 60; white-space: nowrap;
+    }
     .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
-    .hidden-file { display: none; }
+    .hidden { display: none; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .workspace { grid-template-columns: 1fr; }
-      .preview-panel { position: static; }
+      .preview { position: static; }
+      .sliders-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -587,12 +271,23 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <h1>SEOUL FILM</h1>
-        <span>서울 필름</span>
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <circle cx="12" cy="12" r="3.5" />
+            <path d="M7 5v14M17 5v14" opacity="0.45" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SEOUL FILM</h1>
+          <span>서울 필름</span>
+        </div>
       </div>
-      <div class="layout-toggle" id="layoutToggle">
+
+      <div class="seg" id="layoutSeg">
         <button type="button" class="active" data-layout="strip">4-Cut</button>
         <button type="button" data-layout="grid">2×2</button>
+        <button type="button" data-layout="duo">Duo</button>
       </div>
     </header>
 
@@ -600,108 +295,144 @@
       <section class="card">
         <div class="viewfinder">
           <video id="video" autoplay playsinline muted></video>
-          <div class="vignette-overlay" id="vignetteOverlay"></div>
-          <div class="grid-guide" id="gridGuide"></div>
+          <div class="layer-vig" id="vigLayer"></div>
+          <div class="layer-grain" id="grainLayer"></div>
+          <div class="layer-grid" id="gridLayer"></div>
+          <div class="layer-cross" id="crossLayer"></div>
 
-          <div class="hud-top">
-            <span class="hud-chip" id="filterBadge">Original</span>
-            <span class="hud-chip" id="zoomBadge">1.0×</span>
+          <div class="hud">
+            <span class="hud-tag"><span class="rec-dot" id="recDot"></span><span id="filterTag">Original</span></span>
+            <span class="hud-tag" id="zoomTag">1.0×</span>
           </div>
 
           <div class="zoom-dock">
             <div class="zoom-pills" id="zoomPills">
-              <button type="button" class="zoom-btn active" data-zoom="1">1×</button>
-              <button type="button" class="zoom-btn" data-zoom="2">2×</button>
-              <button type="button" class="zoom-btn" data-zoom="5">5×</button>
-              <button type="button" class="zoom-btn" data-zoom="10">10×</button>
+              <button type="button" class="zbtn" data-zoom="0.5">0.5×</button>
+              <button type="button" class="zbtn active" data-zoom="1">1×</button>
+              <button type="button" class="zbtn" data-zoom="2">2×</button>
+              <button type="button" class="zbtn" data-zoom="5">5×</button>
+              <button type="button" class="zbtn" data-zoom="10">10×</button>
             </div>
-            <input type="range" id="zoomSlider" class="zoom-slider" min="1" max="10" step="0.1" value="1" />
+            <input type="range" id="zoomSlider" class="slider" min="0.5" max="10" step="0.1" value="1" />
           </div>
 
-          <div class="countdown-layer" id="countdownLayer">
-            <div class="countdown-num" id="countdownNum">3</div>
-          </div>
+          <div class="countdown" id="countdown"><span id="countdownNum">3</span></div>
+          <div class="flash" id="flash"></div>
 
-          <div class="flash-layer" id="flashLayer"></div>
-
-          <div class="cam-fallback" id="camFallback">
-            <strong>Kamera Tidak Aktif</strong>
-            <p id="fallbackMsg">Izinkan akses kamera atau unggah foto dari galeri.</p>
-            <button type="button" class="btn btn-soft" id="retryBtn">Coba Lagi</button>
+          <div class="fallback" id="fallback">
+            <strong>Kamera Offline</strong>
+            <p id="fallbackMsg">Izinkan kamera atau unggah foto dari galeri.</p>
+            <button type="button" class="btn btn-soft" id="retryBtn">Aktifkan Kamera</button>
           </div>
         </div>
 
-        <div class="shutter-deck">
-          <div class="deck-group">
-            <button type="button" class="icon-btn" id="flipBtn" title="Balik Kamera">⇄</button>
-            <button type="button" class="icon-btn active" id="mirrorBtn" title="Mirror">M</button>
-            <button type="button" class="icon-btn" id="gridBtn" title="Grid">#</button>
-            <button type="button" class="icon-btn" id="timerBtn" title="Timer">3s</button>
+        <div class="deck">
+          <div class="deck-col">
+            <button type="button" class="ibtn" id="flipBtn" title="Balik Kamera">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+            <button type="button" class="ibtn active" id="mirrorBtn" title="Mirror">M</button>
+            <button type="button" class="ibtn" id="liveFlashBtn" title="Live Flash">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </button>
+            <button type="button" class="ibtn" id="livePhotoBtn" title="Live Photo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
 
-          <button type="button" class="shutter-btn" id="shutterBtn" aria-label="Ambil 4 Foto">
+          <button type="button" class="shutter" id="shutterBtn" aria-label="Ambil Foto">
             <span class="shutter-core" id="shutterCore">4-CUT</span>
           </button>
 
-          <div class="deck-group right">
-            <button type="button" class="icon-btn active" id="soundBtn" title="Suara">♪</button>
-            <button type="button" class="icon-btn" id="uploadBtn" title="Upload">+</button>
-            <button type="button" class="icon-btn" id="singleBtn" title="Jepret 1">+1</button>
-            <input type="file" id="uploadInput" class="hidden-file" accept="image/*" multiple />
+          <div class="deck-col end">
+            <button type="button" class="ibtn" id="timerBtn" title="Timer">3s</button>
+            <button type="button" class="ibtn active" id="soundBtn" title="Suara">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            </button>
+            <button type="button" class="ibtn" id="uploadBtn" title="Upload">+</button>
+            <button type="button" class="ibtn" id="singleBtn" title="Jepret +1">+1</button>
+            <input type="file" id="uploadInput" class="hidden" accept="image/*" multiple />
           </div>
         </div>
 
         <div class="slots" id="slots">
-          <div class="slot" data-idx="0">01</div>
-          <div class="slot" data-idx="1">02</div>
-          <div class="slot" data-idx="2">03</div>
-          <div class="slot" data-idx="3">04</div>
+          <div class="slot" data-i="0">01</div>
+          <div class="slot" data-i="1">02</div>
+          <div class="slot" data-i="2">03</div>
+          <div class="slot" data-i="3">04</div>
         </div>
 
         <div class="controls">
           <div>
-            <div class="sec-head"><span>Filter</span><span id="filterLabel">Original</span></div>
-            <div class="scroll-row" id="filterRow">
-              <button type="button" class="pill active" data-filter="original">Original</button>
-              <button type="button" class="pill" data-filter="peach">Soft Peach</button>
-              <button type="button" class="pill" data-filter="seoul1998">Seoul 1998</button>
-              <button type="button" class="pill" data-filter="noir">Noir B&amp;W</button>
+            <div class="sec-title"><span>Preset Studio</span><span id="presetLabel">Custom</span></div>
+            <div class="row-scroll" id="presetRow">
+              <button type="button" class="chip" data-preset="haru">Haru Clean</button>
+              <button type="button" class="chip" data-preset="hongdae">Hongdae 98</button>
+              <button type="button" class="chip" data-preset="gangnam">Gangnam Noir</button>
+              <button type="button" class="chip" data-preset="peach">Peach Cafe</button>
+              <button type="button" class="chip" id="autoBalBtn">Auto Balance</button>
             </div>
           </div>
 
           <div>
-            <div class="sec-head"><span>Frame</span><span id="frameLabel">Studio White</span></div>
-            <div class="scroll-row" id="frameRow">
-              <button type="button" class="pill active" data-frame="white"><span class="swatch" style="background:#ffffff"></span> Studio White</button>
-              <button type="button" class="pill" data-frame="black"><span class="swatch" style="background:#1d1e22"></span> Film Black</button>
-              <button type="button" class="pill" data-frame="cream"><span class="swatch" style="background:#f3ede3"></span> Warm Cream</button>
-              <button type="button" class="pill" data-frame="sakura"><span class="swatch" style="background:#f7dde2"></span> Sakura Pink</button>
-              <button type="button" class="pill" data-frame="hanriver"><span class="swatch" style="background:#dce7f2"></span> Han River Blue</button>
+            <div class="sec-title"><span>Filter</span><span id="filterLabel">Original</span></div>
+            <div class="row-scroll" id="filterRow">
+              <button type="button" class="chip active" data-filter="original">Original</button>
+              <button type="button" class="chip" data-filter="peach">Soft Peach</button>
+              <button type="button" class="chip" data-filter="seoul1998">Seoul 1998</button>
+              <button type="button" class="chip" data-filter="noir">Noir B&amp;W</button>
             </div>
           </div>
 
           <div>
-            <div class="sec-head"><span>Exposure</span><span id="expValue">0%</span></div>
-            <div class="range-row">
-              <input type="range" id="expSlider" class="range-slider" min="-30" max="30" step="2" value="0" />
+            <div class="sec-title"><span>Bingkai</span><span id="frameLabel">Studio White</span></div>
+            <div class="row-scroll" id="frameRow">
+              <button type="button" class="chip active" data-frame="white"><span class="dot-swatch" style="background:#fff"></span>Studio White</button>
+              <button type="button" class="chip" data-frame="black"><span class="dot-swatch" style="background:#1d1e22"></span>Film Black</button>
+              <button type="button" class="chip" data-frame="cream"><span class="dot-swatch" style="background:#f3ede3"></span>Warm Cream</button>
+              <button type="button" class="chip" data-frame="sakura"><span class="dot-swatch" style="background:#f7dde2"></span>Sakura Pink</button>
+              <button type="button" class="chip" data-frame="hanriver"><span class="dot-swatch" style="background:#dce7f2"></span>Han River Blue</button>
             </div>
           </div>
 
-          <div class="scroll-row">
-            <button type="button" class="pill" id="vignetteBtn">Vignette Lens</button>
-            <button type="button" class="pill" id="stampBtn">Retro Date Stamp</button>
+          <div class="sliders-grid">
+            <div class="slider-box">
+              <div class="sec-title"><span>Exposure</span><span id="expVal">0%</span></div>
+              <input type="range" id="expSlider" class="slider" min="-30" max="30" step="2" value="0" />
+            </div>
+            <div class="slider-box">
+              <div class="sec-title"><span>Contrast</span><span id="conVal">0%</span></div>
+              <input type="range" id="conSlider" class="slider" min="-20" max="25" step="1" value="0" />
+            </div>
+            <div class="slider-box">
+              <div class="sec-title"><span>Warmth</span><span id="warmVal">0</span></div>
+              <input type="range" id="warmSlider" class="slider" min="-20" max="30" step="2" value="0" />
+            </div>
+          </div>
+
+          <div class="row-scroll" id="fxRow">
+            <button type="button" class="chip" data-fx="grid">Grid 3×3</button>
+            <button type="button" class="chip" data-fx="cross">Crosshair</button>
+            <button type="button" class="chip" data-fx="vig">Vignette</button>
+            <button type="button" class="chip" data-fx="grain">Film Grain</button>
+            <button type="button" class="chip" data-fx="halation">Halation</button>
+            <button type="button" class="chip" data-fx="stamp">Date Stamp</button>
+            <button type="button" class="chip" id="clearSlotBtn">Hapus Slot</button>
           </div>
         </div>
       </section>
 
-      <aside class="card preview-panel">
-        <div class="strip-wrap">
+      <aside class="card preview">
+        <div class="canvas-frame">
           <canvas id="stripCanvas" width="760" height="2240"></canvas>
         </div>
-        <div class="btn-row">
+        <div class="actions">
           <button type="button" class="btn btn-dark" id="downloadBtn" disabled>Simpan PNG</button>
+          <button type="button" class="btn btn-soft" id="copyBtn" disabled>Salin PNG</button>
+          <button type="button" class="btn btn-soft" id="clipBtn" disabled>Simpan Live</button>
           <button type="button" class="btn btn-soft" id="resetBtn">Ulangi</button>
         </div>
+        <div class="history-strip" id="historyStrip"></div>
       </aside>
     </main>
   </div>
@@ -709,522 +440,449 @@
   <div class="toast" id="toast"></div>
     <script>
     (function () {
-      const video = document.getElementById('video');
-      const stripCanvas = document.getElementById('stripCanvas');
-      const ctx = stripCanvas.getContext('2d', { alpha: false });
-      const shutterBtn = document.getElementById('shutterBtn');
-      const shutterCore = document.getElementById('shutterCore');
-      const flipBtn = document.getElementById('flipBtn');
-      const mirrorBtn = document.getElementById('mirrorBtn');
-      const gridBtn = document.getElementById('gridBtn');
-      const gridGuide = document.getElementById('gridGuide');
-      const timerBtn = document.getElementById('timerBtn');
-      const soundBtn = document.getElementById('soundBtn');
-      const uploadBtn = document.getElementById('uploadBtn');
-      const uploadInput = document.getElementById('uploadInput');
-      const singleBtn = document.getElementById('singleBtn');
-      const resetBtn = document.getElementById('resetBtn');
-      const downloadBtn = document.getElementById('downloadBtn');
-      const retryBtn = document.getElementById('retryBtn');
-      const zoomSlider = document.getElementById('zoomSlider');
-      const zoomBadge = document.getElementById('zoomBadge');
-      const expSlider = document.getElementById('expSlider');
-      const expValue = document.getElementById('expValue');
-      const vignetteBtn = document.getElementById('vignetteBtn');
-      const vignetteOverlay = document.getElementById('vignetteOverlay');
-      const stampBtn = document.getElementById('stampBtn');
-      const countdownLayer = document.getElementById('countdownLayer');
-      const countdownNum = document.getElementById('countdownNum');
-      const flashLayer = document.getElementById('flashLayer');
-      const camFallback = document.getElementById('camFallback');
-      const fallbackMsg = document.getElementById('fallbackMsg');
-      const filterBadge = document.getElementById('filterBadge');
-      const filterLabel = document.getElementById('filterLabel');
-      const frameLabel = document.getElementById('frameLabel');
-      const toast = document.getElementById('toast');
+      const $ = (id) => document.getElementById(id);
+      const video = $('video'), stripCanvas = $('stripCanvas'), ctx = stripCanvas.getContext('2d', { alpha: false });
       const slotEls = Array.from(document.querySelectorAll('.slot'));
 
       const FILTERS = {
-        original: { name: 'Original', base: '' },
-        peach: { name: 'Soft Peach', base: 'contrast(0.95) saturate(1.12) sepia(0.14) hue-rotate(-6deg)' },
-        seoul1998: { name: 'Seoul 1998', base: 'contrast(1.08) sepia(0.32) saturate(0.92)' },
-        noir: { name: 'Noir B&W', base: 'grayscale(1) contrast(1.26)' }
+        original: 'none',
+        peach: 'saturate(1.14) sepia(0.14) hue-rotate(-6deg)',
+        seoul1998: 'sepia(0.34) saturate(0.9)',
+        noir: 'grayscale(1) contrast(1.18)'
       };
-
       const FRAMES = {
-        white: { name: 'Studio White', bg: '#ffffff', text: '#1d1e22', sub: '#6e6c68', slot: '#f0ede8' },
-        black: { name: 'Film Black', bg: '#1d1e22', text: '#f7f5f2', sub: '#a6a49e', slot: '#2b2d33' },
-        cream: { name: 'Warm Cream', bg: '#f3ede3', text: '#1d1e22', sub: '#6d665b', slot: '#e5ddd0' },
-        sakura: { name: 'Sakura Pink', bg: '#f7dde2', text: '#2e2226', sub: '#7a5d66', slot: '#ebd0d5' },
-        hanriver: { name: 'Han River Blue', bg: '#dce7f2', text: '#1d2833', sub: '#56687a', slot: '#c9d8e6' }
+        white: { name: 'Studio White', bg: '#ffffff', fg: '#1d1e22', sub: '#6f6c67', slot: '#efece7' },
+        black: { name: 'Film Black', bg: '#1d1e22', fg: '#f7f5f2', sub: '#a6a39d', slot: '#2b2d33' },
+        cream: { name: 'Warm Cream', bg: '#f3ede3', fg: '#1d1e22', sub: '#6d665b', slot: '#e5ddd0' },
+        sakura: { name: 'Sakura Pink', bg: '#f7dde2', fg: '#2e2226', sub: '#7a5d66', slot: '#ebd0d5' },
+        hanriver: { name: 'Han River Blue', bg: '#dce7f2', fg: '#1d2833', sub: '#56687a', slot: '#c9d8e6' }
       };
 
-      let stream = null;
-      let facingMode = 'user';
-      let capturedImages = [];
-      let currentFilter = 'original';
-      let currentFrame = 'white';
-      let currentLayout = 'strip';
-      let currentZoom = 1;
-      let exposure = 0;
-      let isMirrored = true;
-      let soundEnabled = true;
-      let vignetteOn = false;
-      let stampOn = false;
-      let timerSeconds = 3;
-      let isCapturing = false;
-      let selectedSwapIdx = null;
+      const state = {
+        stream: null, facing: 'user', images: [], history: [],
+        filter: 'original', frame: 'white', layout: 'strip',
+        zoom: 1, exp: 0, con: 0, warm: 0,
+        mirror: true, liveFlash: false, livePhoto: true, sound: true, timer: 3,
+        grid: false, cross: false, vig: false, grain: false, halation: false, stamp: false,
+        busy: false, selSlot: null, clipBlob: null, recorder: null, chunks: []
+      };
+
       let audioCtx = null;
+      const toast = (m) => {
+        const el = $('toast'); el.textContent = m; el.classList.add('show');
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 1900);
+      };
+      const haptic = (ms = 12) => { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toast.classList.remove('show'), 1900);
+      function cssFilter() {
+        const b = (1 + state.exp / 100).toFixed(2);
+        const c = (1 + state.con / 100).toFixed(2);
+        const w = state.warm !== 0 ? `sepia(${Math.max(0, state.warm / 100).toFixed(2)}) hue-rotate(${state.warm < 0 ? '-14deg' : '0deg'})` : '';
+        const base = FILTERS[state.filter] === 'none' ? '' : FILTERS[state.filter];
+        return `brightness(${b}) contrast(${c}) ${w} ${base}`.trim();
       }
 
-      function buildCssFilter() {
-        const bright = (1 + exposure / 100).toFixed(2);
-        const base = FILTERS[currentFilter].base;
-        return (`brightness(${bright}) ` + base).trim();
-      }
-
-      function applyVideoState() {
-        const sx = isMirrored ? -currentZoom : currentZoom;
-        video.style.transform = `scale3d(${sx}, ${currentZoom}, 1)`;
-        video.style.filter = buildCssFilter();
-        zoomBadge.textContent = currentZoom.toFixed(1) + '×';
-        vignetteOverlay.classList.toggle('show', vignetteOn);
+      function applyView() {
+        const sx = state.mirror ? -state.zoom : state.zoom;
+        video.style.transform = `scale3d(${sx}, ${state.zoom}, 1)`;
+        video.style.filter = cssFilter();
+        $('zoomTag').textContent = state.zoom.toFixed(1) + '×';
+        $('vigLayer').classList.toggle('show', state.vig);
+        $('grainLayer').classList.toggle('show', state.grain);
+        $('gridLayer').classList.toggle('show', state.grid);
+        $('crossLayer').classList.toggle('show', state.cross);
       }
 
       async function initCamera() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          camFallback.classList.add('show');
-          fallbackMsg.textContent = 'Browser tidak mendukung kamera. Gunakan tombol +.';
+          $('fallback').classList.add('show');
+          $('fallbackMsg').textContent = 'Browser tidak mendukung kamera. Gunakan tombol +.';
           return;
         }
         try {
-          if (stream) stream.getTracks().forEach(t => t.stop());
-          stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 960 } },
+          if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+          state.stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: state.facing }, width: { ideal: 1280 }, height: { ideal: 960 } },
             audio: false
           });
-          video.srcObject = stream;
-          camFallback.classList.remove('show');
-          isMirrored = facingMode === 'user';
-          mirrorBtn.classList.toggle('active', isMirrored);
-          applyVideoState();
-        } catch (err) {
-          camFallback.classList.add('show');
-          fallbackMsg.textContent = 'Izin kamera ditolak atau tidak tersedia.';
+          video.srcObject = state.stream;
+          $('fallback').classList.remove('show');
+          state.mirror = state.facing === 'user';
+          $('mirrorBtn').classList.toggle('active', state.mirror);
+          applyView();
+        } catch (e) {
+          $('fallback').classList.add('show');
+          $('fallbackMsg').textContent = 'Izin kamera ditolak atau tidak tersedia.';
         }
       }
 
       function playShutter() {
-        if (!soundEnabled) return;
+        if (!state.sound) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(980, now);
-          osc.frequency.exponentialRampToValueAtTime(160, now + 0.07);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.08);
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(980, t); o.frequency.exponentialRampToValueAtTime(160, t + 0.07);
+          g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.08);
         } catch (e) {}
       }
 
-      function flash() {
-        flashLayer.classList.remove('active');
-        void flashLayer.offsetWidth;
-        flashLayer.classList.add('active');
-        playShutter();
+      async function setTorch(on) {
+        try {
+          const track = state.stream && state.stream.getVideoTracks()[0];
+          if (track && track.getCapabilities && track.getCapabilities().torch) {
+            await track.applyConstraints({ advanced: [{ torch: on }] });
+          }
+        } catch (e) {}
       }
 
-      function todayStr(retro) {
+      async function doFlash() {
+        if (state.liveFlash) await setTorch(true);
+        const el = $('flash'); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+        playShutter(); haptic(18);
+        if (state.liveFlash) setTimeout(() => setTorch(false), 320);
+      }
+
+      function startLiveRec() {
+        if (!state.livePhoto || !state.stream || typeof MediaRecorder === 'undefined') return;
+        try {
+          state.chunks = [];
+          state.recorder = new MediaRecorder(state.stream, { mimeType: 'video/webm' });
+          state.recorder.ondataavailable = (e) => { if (e.data.size) state.chunks.push(e.data); };
+          state.recorder.onstop = () => {
+            state.clipBlob = new Blob(state.chunks, { type: 'video/webm' });
+            $('clipBtn').disabled = false;
+          };
+          state.recorder.start();
+          $('recDot').classList.add('on');
+        } catch (e) {}
+      }
+
+      function stopLiveRec() {
+        $('recDot').classList.remove('on');
+        if (state.recorder && state.recorder.state !== 'inactive') {
+          try { state.recorder.stop(); } catch (e) {}
+        }
+      }
+            function dateStr(retro) {
         const d = new Date();
-        const yy = String(d.getFullYear()).slice(-2);
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
+        const yy = String(d.getFullYear()).slice(-2), yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
         return retro ? `'${yy} ${mm} ${dd}` : `${yyyy}.${mm}.${dd}`;
       }
 
       function captureFrame() {
-        const outW = 960, outH = 720;
-        const off = document.createElement('canvas');
-        off.width = outW;
-        off.height = outH;
+        const outW = 960, outH = 720, off = document.createElement('canvas');
+        off.width = outW; off.height = outH;
         const octx = off.getContext('2d');
-        const vw = video.videoWidth || 1280;
-        const vh = video.videoHeight || 960;
-        const targetRatio = 4 / 3;
-        let baseW = vw, baseH = vh;
-        if (vw / vh > targetRatio) baseW = vh * targetRatio;
-        else baseH = vw / targetRatio;
+        const vw = video.videoWidth || 1280, vh = video.videoHeight || 960;
+        const ratio = 4 / 3;
+        let bw = vw, bh = vh;
+        if (vw / vh > ratio) bw = vh * ratio; else bh = vw / ratio;
 
-        const sw = baseW / currentZoom;
-        const sh = baseH / currentZoom;
-        const sx = (vw - sw) / 2;
-        const sy = (vh - sh) / 2;
-
+        octx.fillStyle = '#101114';
+        octx.fillRect(0, 0, outW, outH);
         octx.save();
-        if (isMirrored) { octx.translate(outW, 0); octx.scale(-1, 1); }
-        octx.drawImage(video, sx, sy, sw, sh, 0, 0, outW, outH);
+        if (state.mirror) { octx.translate(outW, 0); octx.scale(-1, 1); }
+
+        if (state.zoom < 1) {
+          const pad = (1 - state.zoom) * 0.42;
+          const dw = outW * (1 - pad * 2), dh = outH * (1 - pad * 2);
+          octx.drawImage(video, (vw - bw) / 2, (vh - bh) / 2, bw, bh, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+        } else {
+          const sw = bw / state.zoom, sh = bh / state.zoom;
+          octx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, outW, outH);
+        }
         octx.restore();
         return off.toDataURL('image/jpeg', 0.94);
       }
 
-      function loadImg(src) {
-        return new Promise((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => resolve(img);
-          img.onerror = reject;
-          img.src = src;
-        });
-      }
+      const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
       function updateSlots() {
-        downloadBtn.disabled = capturedImages.length === 0;
-        const fCss = buildCssFilter();
-        slotEls.forEach((slot, i) => {
-          slot.classList.toggle('selected', selectedSwapIdx === i);
-          if (capturedImages[i]) {
-            slot.classList.add('filled');
-            slot.innerHTML = '';
-            const img = document.createElement('img');
-            img.src = capturedImages[i];
-            img.style.filter = fCss;
-            slot.appendChild(img);
-          } else {
-            slot.classList.remove('filled');
-            slot.textContent = '0' + (i + 1);
-          }
+        const has = state.images.length > 0;
+        $('downloadBtn').disabled = !has;
+        $('copyBtn').disabled = !has || !navigator.clipboard;
+        const fCss = cssFilter();
+        slotEls.forEach((el, i) => {
+          el.classList.toggle('sel', state.selSlot === i);
+          if (state.images[i]) {
+            el.classList.add('filled'); el.innerHTML = '';
+            const img = document.createElement('img'); img.src = state.images[i]; img.style.filter = fCss;
+            el.appendChild(img);
+          } else { el.classList.remove('filled'); el.textContent = '0' + (i + 1); }
         });
       }
 
-      async function drawPhotoCell(img, x, y, w, h, fCss) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(x, y, w, h);
-        ctx.clip();
-        ctx.filter = fCss;
-        const ir = img.width / img.height;
-        const br = w / h;
+      async function drawCell(img, x, y, w, h, fCss) {
+        ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.filter = fCss;
+        const ir = img.width / img.height, br = w / h;
         let dx = 0, dy = 0, dw = w, dh = h;
-        if (ir > br) { dw = h * ir; dx = -(dw - w) / 2; }
-        else { dh = w / ir; dy = -(dh - h) / 2; }
+        if (ir > br) { dw = h * ir; dx = -(dw - w) / 2; } else { dh = w / ir; dy = -(dh - h) / 2; }
         ctx.drawImage(img, x + dx, y + dy, dw, dh);
+        if (state.halation) {
+          ctx.filter = 'blur(12px)'; ctx.globalAlpha = 0.16;
+          ctx.drawImage(img, x + dx, y + dy, dw, dh);
+        }
         ctx.restore();
 
-        if (vignetteOn) {
-          const g = ctx.createRadialGradient(x + w / 2, y + h / 2, w * 0.28, x + w / 2, y + h / 2, w * 0.72);
-          g.addColorStop(0, 'rgba(0,0,0,0)');
-          g.addColorStop(1, 'rgba(0,0,0,0.45)');
-          ctx.fillStyle = g;
-          ctx.fillRect(x, y, w, h);
+        if (state.vig) {
+          const g = ctx.createRadialGradient(x + w / 2, y + h / 2, w * 0.25, x + w / 2, y + h / 2, w * 0.74);
+          g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.48)');
+          ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
         }
-
-        if (stampOn) {
-          ctx.save();
-          ctx.font = '700 22px monospace';
-          ctx.fillStyle = 'rgba(255, 136, 40, 0.92)';
-          ctx.shadowColor = 'rgba(255, 80, 0, 0.55)';
-          ctx.shadowBlur = 6;
-          ctx.textAlign = 'right';
-          ctx.textBaseline = 'bottom';
-          ctx.fillText(todayStr(true), x + w - 18, y + h - 14);
-          ctx.restore();
+        if (state.grain) {
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          for (let k = 0; k < 420; k++) {
+            ctx.fillRect(x + Math.random() * w, y + Math.random() * h, 2, 2);
+          }
+        }
+        if (state.stamp) {
+          ctx.save(); ctx.font = '700 22px monospace'; ctx.fillStyle = 'rgba(255,136,40,0.94)';
+          ctx.shadowColor = 'rgba(255,80,0,0.55)'; ctx.shadowBlur = 6;
+          ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+          ctx.fillText(dateStr(true), x + w - 18, y + h - 14); ctx.restore();
         }
       }
 
       async function renderStrip() {
-        const f = FRAMES[currentFrame];
-        const fCss = buildCssFilter();
-        let W, H, cells = [], footerY;
+        const f = FRAMES[state.frame], fCss = cssFilter();
+        let W, H, cells = [], footY, count = 4;
 
-        if (currentLayout === 'strip') {
-          W = 760; H = 2240;
-          const padX = 48, padTop = 48, gap = 26;
-          const pw = W - padX * 2, ph = Math.round(pw * 0.72);
-          for (let i = 0; i < 4; i++) cells.push({ x: padX, y: padTop + i * (ph + gap), w: pw, h: ph });
-          footerY = padTop + 4 * ph + 3 * gap;
+        if (state.layout === 'strip') {
+          W = 760; H = 2240; const px = 48, pt = 48, g = 26, pw = W - px * 2, ph = Math.round(pw * 0.72);
+          for (let i = 0; i < 4; i++) cells.push({ x: px, y: pt + i * (ph + g), w: pw, h: ph });
+          footY = pt + 4 * ph + 3 * g;
+        } else if (state.layout === 'grid') {
+          W = 1200; H = 1120; const p = 48, g = 26, pw = (W - p * 2 - g) / 2, ph = Math.round(pw * 0.75);
+          for (let i = 0; i < 4; i++) cells.push({ x: p + (i % 2) * (pw + g), y: p + Math.floor(i / 2) * (ph + g), w: pw, h: ph });
+          footY = p + 2 * ph + g;
         } else {
-          W = 1200; H = 1120;
-          const pad = 48, gap = 26;
-          const pw = (W - pad * 2 - gap) / 2, ph = Math.round(pw * 0.75);
-          for (let i = 0; i < 4; i++) {
-            cells.push({
-              x: pad + (i % 2) * (pw + gap),
-              y: pad + Math.floor(i / 2) * (ph + gap),
-              w: pw, h: ph
-            });
-          }
-          footerY = pad + 2 * ph + gap;
+          count = 2; W = 760; H = 1320; const px = 52, pt = 52, g = 34, pw = W - px * 2, ph = Math.round(pw * 0.75);
+          for (let i = 0; i < 2; i++) cells.push({ x: px, y: pt + i * (ph + g), w: pw, h: ph });
+          footY = pt + 2 * ph + g;
         }
 
-        stripCanvas.width = W;
-        stripCanvas.height = H;
-        ctx.fillStyle = f.bg;
-        ctx.fillRect(0, 0, W, H);
+        stripCanvas.width = W; stripCanvas.height = H;
+        ctx.fillStyle = f.bg; ctx.fillRect(0, 0, W, H);
 
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < count; i++) {
           const c = cells[i];
-          if (capturedImages[i]) {
-            try {
-              const img = await loadImg(capturedImages[i]);
-              await drawPhotoCell(img, c.x, c.y, c.w, c.h, fCss);
-            } catch (e) {
-              ctx.fillStyle = f.slot;
-              ctx.fillRect(c.x, c.y, c.w, c.h);
-            }
+          if (state.images[i]) {
+            try { await drawCell(await loadImg(state.images[i]), c.x, c.y, c.w, c.h, fCss); }
+            catch (e) { ctx.fillStyle = f.slot; ctx.fillRect(c.x, c.y, c.w, c.h); }
           } else {
-            ctx.fillStyle = f.slot;
-            ctx.fillRect(c.x, c.y, c.w, c.h);
-            ctx.fillStyle = f.sub;
-            ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
+            ctx.fillStyle = f.slot; ctx.fillRect(c.x, c.y, c.w, c.h);
+            ctx.fillStyle = f.sub; ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText('0' + (i + 1), c.x + c.w / 2, c.y + c.h / 2);
           }
         }
 
-        const cy = footerY + (H - footerY) / 2;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = f.text;
+        const cy = footY + (H - footY) / 2;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = f.fg;
         ctx.font = '800 34px "Plus Jakarta Sans", "Noto Sans KR", sans-serif';
         ctx.fillText('SEOUL FILM • 서울 필름', W / 2, cy - 16);
-        ctx.fillStyle = f.sub;
-        ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(todayStr(false), W / 2, cy + 26);
+        ctx.fillStyle = f.sub; ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(dateStr(false), W / 2, cy + 26);
       }
-
-      function countdown(sec) {
-        return new Promise(resolve => {
-          let n = sec;
-          countdownLayer.classList.add('show');
-          function tick() {
-            countdownNum.textContent = n;
-            countdownLayer.classList.remove('pop');
-            void countdownLayer.offsetWidth;
-            countdownLayer.classList.add('pop');
-            if (n <= 0) { countdownLayer.classList.remove('show', 'pop'); resolve(); return; }
-            n--;
-            setTimeout(tick, 900);
-          }
+            function countdown(sec) {
+        return new Promise((res) => {
+          let n = sec; const el = $('countdown'); el.classList.add('show');
+          const tick = () => {
+            $('countdownNum').textContent = n; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+            if (n <= 0) { el.classList.remove('show', 'pop'); res(); return; }
+            n--; setTimeout(tick, 880);
+          };
           tick();
         });
       }
 
-      async function startAuto4Cut() {
-        if (isCapturing || !stream) return showToast(!stream ? 'Kamera belum aktif' : 'Sedang memotret...');
-        isCapturing = true;
-        shutterBtn.classList.add('capturing');
-        shutterCore.textContent = '';
-        singleBtn.disabled = true;
-        capturedImages = [];
-        selectedSwapIdx = null;
-        updateSlots();
-        await renderStrip();
+      function pushHistory() {
+        const url = stripCanvas.toDataURL('image/jpeg', 0.72);
+        state.history.unshift(url);
+        state.history = state.history.slice(0, 3);
+        const box = $('historyStrip'); box.innerHTML = '';
+        state.history.forEach((src) => {
+          const img = document.createElement('img'); img.src = src; img.className = 'history-thumb';
+          img.onclick = () => {
+            const a = document.createElement('a'); a.download = 'seoul-film-history.jpg'; a.href = src; a.click();
+          };
+          box.appendChild(img);
+        });
+      }
 
-        for (let i = 0; i < 4; i++) {
-          await countdown(timerSeconds);
-          flash();
-          capturedImages.push(captureFrame());
-          updateSlots();
-          await renderStrip();
-          if (i < 3) await new Promise(r => setTimeout(r, 450));
+      async function startAuto() {
+        if (state.busy || !state.stream) return toast(!state.stream ? 'Kamera belum aktif' : 'Sedang memotret');
+        const target = state.layout === 'duo' ? 2 : 4;
+        state.busy = true; state.images = []; state.selSlot = null; state.clipBlob = null;
+        $('shutterBtn').classList.add('busy'); $('shutterCore').textContent = '';
+        updateSlots(); await renderStrip(); startLiveRec();
+
+        for (let i = 0; i < target; i++) {
+          await countdown(state.timer);
+          await doFlash();
+          state.images.push(captureFrame());
+          updateSlots(); await renderStrip();
+          if (i < target - 1) await new Promise(r => setTimeout(r, 420));
         }
-
-        isCapturing = false;
-        shutterBtn.classList.remove('capturing');
-        shutterCore.textContent = '4-CUT';
-        singleBtn.disabled = false;
-        showToast('Selesai! Klik 2 foto untuk tukar urutan');
+        stopLiveRec(); pushHistory();
+        state.busy = false; $('shutterBtn').classList.remove('busy'); $('shutterCore').textContent = target === 2 ? 'DUO' : '4-CUT';
+        toast('Selesai! Tap 2 foto untuk tukar urutan');
       }
 
       async function takeOne() {
-        if (isCapturing || !stream) return;
-        if (capturedImages.length >= 4) return showToast('Sudah 4 foto');
-        isCapturing = true;
-        shutterBtn.classList.add('capturing');
-        await countdown(timerSeconds);
-        flash();
-        capturedImages.push(captureFrame());
-        updateSlots();
-        await renderStrip();
-        isCapturing = false;
-        shutterBtn.classList.remove('capturing');
+        if (state.busy || !state.stream) return;
+        const max = state.layout === 'duo' ? 2 : 4;
+        if (state.images.length >= max) return toast('Slot sudah penuh');
+        state.busy = true; $('shutterBtn').classList.add('busy');
+        await countdown(state.timer); await doFlash();
+        state.images.push(captureFrame());
+        updateSlots(); await renderStrip();
+        state.busy = false; $('shutterBtn').classList.remove('busy');
       }
 
-      function setZoom(val) {
-        currentZoom = Math.min(10, Math.max(1, val));
-        zoomSlider.value = currentZoom;
-        document.querySelectorAll('.zoom-btn').forEach(b => {
-          b.classList.toggle('active', Math.abs(parseFloat(b.dataset.zoom) - currentZoom) < 0.05);
-        });
-        applyVideoState();
+      function setZoom(v) {
+        state.zoom = Math.min(10, Math.max(0.5, v));
+        $('zoomSlider').value = state.zoom;
+        document.querySelectorAll('.zbtn').forEach(b => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.zoom) - state.zoom) < 0.06));
+        applyView();
       }
 
-      document.getElementById('zoomPills').addEventListener('click', (e) => {
-        const b = e.target.closest('.zoom-btn');
-        if (b) setZoom(parseFloat(b.dataset.zoom));
-      });
-      zoomSlider.addEventListener('input', (e) => setZoom(parseFloat(e.target.value)));
+      function applyPreset(name) {
+        const map = {
+          haru: { filter: 'original', frame: 'white', exp: 6, con: 4, warm: 0, vig: false, grain: false, halation: false },
+          hongdae: { filter: 'seoul1998', frame: 'cream', exp: 2, con: 8, warm: 16, vig: true, grain: true, halation: true },
+          gangnam: { filter: 'noir', frame: 'black', exp: -4, con: 18, warm: 0, vig: true, grain: true, halation: false },
+          peach: { filter: 'peach', frame: 'sakura', exp: 8, con: -2, warm: 10, vig: false, grain: false, halation: true }
+        };
+        const p = map[name]; if (!p) return;
+        Object.assign(state, p);
+        $('expSlider').value = p.exp; $('conSlider').value = p.con; $('warmSlider').value = p.warm;
+        $('expVal').textContent = (p.exp > 0 ? '+' : '') + p.exp + '%';
+        $('conVal').textContent = (p.con > 0 ? '+' : '') + p.con + '%';
+        $('warmVal').textContent = p.warm;
+        $('filterLabel').textContent = p.filter; $('filterTag').textContent = p.filter;
+        $('frameLabel').textContent = FRAMES[p.frame].name;
+        $('presetLabel').textContent = name.toUpperCase();
+        document.querySelectorAll('#filterRow .chip').forEach(c => c.classList.toggle('active', c.dataset.filter === p.filter));
+        document.querySelectorAll('#frameRow .chip').forEach(c => c.classList.toggle('active', c.dataset.frame === p.frame));
+        document.querySelectorAll('#fxRow .chip[data-fx]').forEach(c => c.classList.toggle('active', !!state[c.dataset.fx]));
+        applyView(); updateSlots(); renderStrip(); toast('Preset ' + name.toUpperCase());
+      }
 
-      flipBtn.addEventListener('click', () => {
-        facingMode = facingMode === 'user' ? 'environment' : 'user';
-        initCamera();
-        showToast(facingMode === 'user' ? 'Kamera Depan' : 'Kamera Belakang');
-      });
+      $('zoomPills').onclick = (e) => { const b = e.target.closest('.zbtn'); if (b) setZoom(parseFloat(b.dataset.zoom)); };
+      $('zoomSlider').oninput = (e) => setZoom(parseFloat(e.target.value));
+      $('flipBtn').onclick = () => { state.facing = state.facing === 'user' ? 'environment' : 'user'; initCamera(); };
+      $('mirrorBtn').onclick = () => { state.mirror = !state.mirror; $('mirrorBtn').classList.toggle('active', state.mirror); applyView(); };
+      $('liveFlashBtn').onclick = () => { state.liveFlash = !state.liveFlash; $('liveFlashBtn').classList.toggle('active', state.liveFlash); toast('Live Flash ' + (state.liveFlash ? 'ON' : 'OFF')); };
+      $('livePhotoBtn').onclick = () => { state.livePhoto = !state.livePhoto; $('livePhotoBtn').classList.toggle('active', state.livePhoto); toast('Live Photo ' + (state.livePhoto ? 'ON' : 'OFF')); };
+      $('timerBtn').onclick = () => { state.timer = state.timer === 3 ? 5 : 3; $('timerBtn').textContent = state.timer + 's'; };
+      $('soundBtn').onclick = () => { state.sound = !state.sound; $('soundBtn').classList.toggle('active', state.sound); };
+      $('shutterBtn').onclick = startAuto;
+      $('singleBtn').onclick = takeOne;
+      $('retryBtn').onclick = initCamera;
 
-      mirrorBtn.addEventListener('click', () => {
-        isMirrored = !isMirrored;
-        mirrorBtn.classList.toggle('active', isMirrored);
-        applyVideoState();
-      });
-
-      gridBtn.addEventListener('click', () => {
-        gridBtn.classList.toggle('active');
-        gridGuide.classList.toggle('show');
-      });
-
-      timerBtn.addEventListener('click', () => {
-        timerSeconds = timerSeconds === 3 ? 5 : 3;
-        timerBtn.textContent = timerSeconds + 's';
-      });
-
-      soundBtn.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundBtn.classList.toggle('active', soundEnabled);
-      });
-
-      vignetteBtn.addEventListener('click', () => {
-        vignetteOn = !vignetteOn;
-        vignetteBtn.classList.toggle('active', vignetteOn);
-        applyVideoState();
+      $('layoutSeg').onclick = (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        document.querySelectorAll('#layoutSeg button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); state.layout = b.dataset.layout;
+        $('shutterCore').textContent = state.layout === 'duo' ? 'DUO' : '4-CUT';
         renderStrip();
-      });
+      };
 
-      stampBtn.addEventListener('click', () => {
-        stampOn = !stampOn;
-        stampBtn.classList.toggle('active', stampOn);
-        renderStrip();
-      });
+      $('presetRow').onclick = (e) => { const b = e.target.closest('.chip[data-preset]'); if (b) applyPreset(b.dataset.preset); };
+      $('autoBalBtn').onclick = () => {
+        state.exp = 6; state.con = 6; state.warm = 4;
+        $('expSlider').value = 6; $('conSlider').value = 6; $('warmSlider').value = 4;
+        $('expVal').textContent = '+6%'; $('conVal').textContent = '+6%'; $('warmVal').textContent = '4';
+        applyView(); updateSlots(); renderStrip(); toast('Auto Balance aktif');
+      };
 
-      expSlider.addEventListener('input', (e) => {
-        exposure = parseInt(e.target.value, 10);
-        expValue.textContent = (exposure > 0 ? '+' : '') + exposure + '%';
-        applyVideoState();
-        updateSlots();
-        renderStrip();
-      });
+      $('filterRow').onclick = (e) => {
+        const b = e.target.closest('.chip'); if (!b) return;
+        document.querySelectorAll('#filterRow .chip').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); state.filter = b.dataset.filter;
+        $('filterLabel').textContent = b.textContent; $('filterTag').textContent = b.textContent;
+        applyView(); updateSlots(); renderStrip();
+      };
 
-      document.getElementById('layoutToggle').addEventListener('click', (e) => {
-        const b = e.target.closest('button');
-        if (!b) return;
-        document.querySelectorAll('#layoutToggle button').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        currentLayout = b.dataset.layout;
-        renderStrip();
-      });
+      $('frameRow').onclick = (e) => {
+        const b = e.target.closest('.chip'); if (!b) return;
+        document.querySelectorAll('#frameRow .chip').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); state.frame = b.dataset.frame;
+        $('frameLabel').textContent = FRAMES[state.frame].name; renderStrip();
+      };
 
-      document.getElementById('filterRow').addEventListener('click', (e) => {
-        const b = e.target.closest('.pill');
-        if (!b) return;
-        document.querySelectorAll('#filterRow .pill').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        currentFilter = b.dataset.filter;
-        filterBadge.textContent = FILTERS[currentFilter].name;
-        filterLabel.textContent = FILTERS[currentFilter].name;
-        applyVideoState();
-        updateSlots();
-        renderStrip();
-      });
+      $('expSlider').oninput = (e) => { state.exp = +e.target.value; $('expVal').textContent = (state.exp > 0 ? '+' : '') + state.exp + '%'; applyView(); updateSlots(); renderStrip(); };
+      $('conSlider').oninput = (e) => { state.con = +e.target.value; $('conVal').textContent = (state.con > 0 ? '+' : '') + state.con + '%'; applyView(); updateSlots(); renderStrip(); };
+      $('warmSlider').oninput = (e) => { state.warm = +e.target.value; $('warmVal').textContent = state.warm; applyView(); updateSlots(); renderStrip(); };
 
-      document.getElementById('frameRow').addEventListener('click', (e) => {
-        const b = e.target.closest('.pill');
-        if (!b) return;
-        document.querySelectorAll('#frameRow .pill').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        currentFrame = b.dataset.frame;
-        frameLabel.textContent = FRAMES[currentFrame].name;
-        renderStrip();
-      });
+      $('fxRow').onclick = (e) => {
+        const b = e.target.closest('.chip[data-fx]'); if (!b) return;
+        const k = b.dataset.fx; state[k] = !state[k]; b.classList.toggle('active', state[k]);
+        applyView(); renderStrip();
+      };
 
-      // Swap 2 photos by tapping slots
-      document.getElementById('slots').addEventListener('click', (e) => {
-        const slot = e.target.closest('.slot');
-        if (!slot) return;
-        const idx = parseInt(slot.dataset.idx, 10);
-        if (!capturedImages[idx]) return;
-        if (selectedSwapIdx === null) {
-          selectedSwapIdx = idx;
-          updateSlots();
-          showToast('Pilih foto lain untuk ditukar');
-        } else if (selectedSwapIdx === idx) {
-          selectedSwapIdx = null;
-          updateSlots();
-        } else {
-          const tmp = capturedImages[selectedSwapIdx];
-          capturedImages[selectedSwapIdx] = capturedImages[idx];
-          capturedImages[idx] = tmp;
-          selectedSwapIdx = null;
-          updateSlots();
-          renderStrip();
-          showToast('Urutan foto ditukar');
+      $('clearSlotBtn').onclick = () => {
+        if (state.selSlot === null) return toast('Pilih slot dulu');
+        state.images.splice(state.selSlot, 1); state.selSlot = null;
+        updateSlots(); renderStrip(); toast('Slot dihapus');
+      };
+
+      $('slots').onclick = (e) => {
+        const el = e.target.closest('.slot'); if (!el) return;
+        const i = +el.dataset.i; if (!state.images[i]) return;
+        if (state.selSlot === null) { state.selSlot = i; updateSlots(); toast('Pilih foto lain untuk tukar'); }
+        else if (state.selSlot === i) { state.selSlot = null; updateSlots(); }
+        else {
+          const t = state.images[state.selSlot]; state.images[state.selSlot] = state.images[i]; state.images[i] = t;
+          state.selSlot = null; updateSlots(); renderStrip(); toast('Posisi ditukar');
         }
-      });
+      };
 
-      uploadBtn.addEventListener('click', () => uploadInput.click());
-      uploadInput.addEventListener('change', async (e) => {
+      $('uploadBtn').onclick = () => $('uploadInput').click();
+      $('uploadInput').onchange = async (e) => {
         const files = Array.from(e.target.files).slice(0, 4);
         for (const file of files) {
-          if (capturedImages.length >= 4) break;
-          const url = await new Promise(res => {
-            const r = new FileReader();
-            r.onload = () => res(r.result);
-            r.readAsDataURL(file);
-          });
-          capturedImages.push(url);
+          if (state.images.length >= 4) break;
+          const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+          state.images.push(url);
         }
-        uploadInput.value = '';
-        updateSlots();
-        renderStrip();
-      });
+        e.target.value = ''; updateSlots(); renderStrip();
+      };
 
-      resetBtn.addEventListener('click', () => {
-        if (isCapturing) return;
-        capturedImages = [];
-        selectedSwapIdx = null;
-        updateSlots();
-        renderStrip();
-      });
-
-      downloadBtn.addEventListener('click', async () => {
+      $('downloadBtn').onclick = async () => {
         await renderStrip();
-        const a = document.createElement('a');
-        a.download = 'seoul-film-' + Date.now() + '.png';
-        a.href = stripCanvas.toDataURL('image/png', 1.0);
-        a.click();
-        showToast('PNG disimpan!');
-      });
+        const a = document.createElement('a'); a.download = 'seoul-film-' + Date.now() + '.png';
+        a.href = stripCanvas.toDataURL('image/png', 1.0); a.click(); toast('PNG disimpan');
+      };
 
-      shutterBtn.addEventListener('click', startAuto4Cut);
-      singleBtn.addEventListener('click', takeOne);
-      retryBtn.addEventListener('click', initCamera);
+      $('copyBtn').onclick = async () => {
+        await renderStrip();
+        stripCanvas.toBlob(async (blob) => {
+          try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast('PNG disalin ke clipboard'); }
+          catch (e) { toast('Clipboard tidak didukung di browser ini'); }
+        });
+      };
+
+      $('clipBtn').onclick = () => {
+        if (!state.clipBlob) return;
+        const u = URL.createObjectURL(state.clipBlob);
+        const a = document.createElement('a'); a.download = 'seoul-film-live.webm'; a.href = u; a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Live clip diunduh');
+      };
+
+      $('resetBtn').onclick = () => {
+        if (state.busy) return;
+        state.images = []; state.selSlot = null; state.clipBlob = null; $('clipBtn').disabled = true;
+        updateSlots(); renderStrip(); toast('Direset');
+      };
 
       renderStrip();
       initCamera();
     })();
   </script>
 </body>
-  </html>
-  
+</html>
